@@ -7,18 +7,19 @@ const appointmentRoutes = require('./routes/appointmentRoutes');
 
 const app = express();
 
-// ✅ Allow requests from anywhere (safe for development)
 app.use(cors());
-
-// Parse JSON
 app.use(express.json());
+
+// Root route (IMPORTANT)
+app.get("/", (req, res) => {
+  res.send("Clinic Appointment Backend is running 🚀");
+});
 
 // API routes
 app.use('/api/patients', patientRoutes);
 app.use('/api/doctors', doctorRoutes);
 app.use('/api/appointments', appointmentRoutes);
 
-// ✅ Render requires process.env.PORT
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
